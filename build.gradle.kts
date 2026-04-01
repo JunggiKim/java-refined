@@ -15,7 +15,7 @@ plugins {
     checkstyle
     pmd
     id("com.github.spotbugs") version "6.4.8"
-    id("info.solidsoft.pitest") version "1.15.0"
+    id("info.solidsoft.pitest") version "1.19.0"
     kotlin("jvm") version "1.9.25" apply false
 }
 
