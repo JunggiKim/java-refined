@@ -8,6 +8,22 @@
 
 Move validation into the type system. Zero runtime dependencies. Java 8+.
 
+## Why
+
+Validated wrapper types are not a new idea — but existing JVM tools
+only give you the **pattern**, not the types themselves.
+
+| Tool | What it provides | Pre-built types |
+|------|-----------------|----------------|
+| Jakarta Bean Validation | Annotations (`@NotNull`, `@Min`) — checked only when `validate()` is called | 0 |
+| VAVR | `Validation<E,A>` monad — great error accumulation, but the validated value is still just `Integer` | 0 |
+| Arrow-kt | Smart-constructor pattern via `Exact<A,B>` — ~10 lines of boilerplate per type | 0 |
+| Kotlin value class | Language feature — you write everything yourself, Kotlin-only | 0 |
+
+java-refined ships **123+ ready-to-use types**.
+`PositiveInt`, `NonBlankString`, `EmailString` — import and go.
+Zero dependencies. Java 8+.
+
 ## Before
 
 ```java
@@ -89,6 +105,14 @@ All refined wrappers follow the same pattern:
 - `ofStream(stream)` — collection wrappers only
 
 Collection refined types implement JDK interfaces directly — `NonEmptyList<T>` is a `List<T>`, `NonEmptyMap<K,V>` is a `Map<K,V>`. No unwrapping needed.
+
+## For AI-Assisted Development
+
+Method signatures are contracts that AI agents cannot ignore.
+
+When your API accepts `PositiveInt` instead of `int`, code generators
+and AI assistants are **forced** to provide validated values —
+no scattered `if`-checks to forget or duplicate.
 
 ## Installation
 
